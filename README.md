@@ -1,5 +1,7 @@
 # PANIC.exe
 
+![CI](https://github.com/mahadashan/PANIC.exe/actions/workflows/ci.yml/badge.svg)
+
 **An AI-adaptive reflex arcade game.** Tap the right target before time runs out, while a locally hosted **Gemma 3 4B** (via Ollama) studies your statistics between rounds and mutates the rules to break your habits.
 
 - React + TypeScript + Vite frontend, Three.js WebGL background, HTML targets
