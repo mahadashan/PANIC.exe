@@ -1,0 +1,28 @@
+name: Docker Compose Pipeline
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build the app image
+        run: docker compose build
+      - name: Start the containers
+        run: docker compose up -d --wait
+      - name: Show the containers
+        run: docker compose ps
+      - name: Test the app
+        run: curl --fail http://localhost:8787/api/health | grep '"reachable":true'
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs
+      - name: Stop the containers
+        if: always()
+        run: docker compose down

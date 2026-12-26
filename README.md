@@ -58,6 +58,15 @@ npm start
 
 Open **http://localhost:8787**. Express serves the built client and the API.
 
+### Docker Compose
+
+```bash
+docker compose up -d --wait                          # starts the game and Ollama
+docker compose exec ollama ollama pull gemma3:4b     # once, about 3.3 GB
+```
+
+Open **http://localhost:8787**. Without the model, the game runs in fallback mode.
+
 ## 5. How to play
 
 | Action | Input |
